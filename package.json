@@ -1,0 +1,17 @@
+{
+  "name": "skyjo-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "pnpm --filter @skyjo/shared build && pnpm -r --parallel --filter @skyjo/server --filter @skyjo/web dev",
+    "build": "pnpm --filter @skyjo/shared build && pnpm --filter @skyjo/web build && pnpm --filter @skyjo/server build",
+    "start": "node apps/server/dist/index.js",
+    "test": "pnpm --filter @skyjo/shared test",
+    "typecheck": "pnpm --filter @skyjo/shared typecheck && pnpm --filter @skyjo/server typecheck && pnpm --filter @skyjo/web typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
